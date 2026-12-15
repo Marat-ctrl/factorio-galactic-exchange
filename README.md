@@ -6,9 +6,9 @@ A dynamic trading market for **Factorio: Space Age**. Sell surplus production, b
 
 **[Play the browser demo](https://marat-ctrl.github.io/factorio-galactic-exchange/)** · [Market rules](ECONOMY.md) · [Terminal concept](ART.md) · [Give feedback](https://github.com/Marat-ctrl/factorio-galactic-exchange/issues/new)
 
-> **Design stage.** The standalone demo is playable today. There is no installable Factorio mod yet. English is the project's working language.
+> **First playable build · 0.1.0** — [Build the mod and try Exchange Lab](PLAYTEST.md) in Factorio 2.1 with Space Age. Sell iron or steel and import copper at fixed prices. The browser demo explores the planned dynamic market.
 
-## Inside the trading terminal
+## Interface concept
 
 [![Market interface concept showing steel prices, freight and a copper purchase](art/exchange/source/market.png)](art/exchange/)
 
@@ -16,7 +16,7 @@ A dynamic trading market for **Factorio: Space Age**. Sell surplus production, b
 
 This mockup shows how a player could queue a shipment from the factory floor. The pack includes a static terminal, transparent icons in three sizes and design notes for Market, Orders and History.
 
-## Can you restart the circuit line in four shipments?
+## Browser challenge · Can you restart the circuit line in four shipments?
 
 Your copper belt is empty. Your iron chests are full. You can sell 500 iron plates now or smelt them into 100 steel plates. Steel pays more on the first run. By the third, your biggest buyer has enough.
 

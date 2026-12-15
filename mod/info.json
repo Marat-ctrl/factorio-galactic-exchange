@@ -1,0 +1,11 @@
+{
+  "name": "galactic-exchange",
+  "version": "0.1.0",
+  "title": "Galactic Exchange",
+  "author": "Marat-ctrl",
+  "homepage": "https://github.com/Marat-ctrl/factorio-galactic-exchange",
+  "description": "Trade surplus iron and steel for credits and import copper through a freight terminal on Nauvis. First playable prototype with fixed quotes.",
+  "factorio_version": "2.1",
+  "dependencies": ["base >= 2.1.0", "space-age >= 2.1.0"],
+  "space_travel_required": true
+}
