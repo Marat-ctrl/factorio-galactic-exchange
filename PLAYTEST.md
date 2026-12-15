@@ -1,22 +1,26 @@
-# Galactic Exchange 0.1.0
+# Galactic Exchange 0.2.0
 
-A playable first pass for Factorio 2.1 with Space Age. Tested on the Steam Mac ARM64 build 2.1.25. The browser demo explores variable prices. The mod currently uses fixed prices and immediate settlement.
+Tested with Factorio 2.1.25, Steam for Mac ARM64 and Space Age. The mod and browser demo have separate economies.
 
-## Run the five-sale test
+## Run Exchange Lab
 
-1. Build the ZIP with `python3 tools/build.py` from the repository root. Copy `dist/galactic-exchange_0.1.0.zip` into a separate test mod directory without unpacking it.
+1. Run `python3 tools/build.py` from the repository root. Copy `dist/galactic-exchange_0.2.0.zip` into a separate test mod directory without unpacking it.
 2. Start the game with `--mod-directory "/path/to/test-mods" --load-scenario galactic-exchange/exchange-lab`. Keep Space Age enabled.
-3. The terminal opens beside your character. The inventory starts with 100 steel and 500 iron. The player also has one spare terminal.
-4. Click **Sell 20 steel** five times. You should have 585.00 credits and no steel. Click **Buy up to 325 copper**. Expect 325 copper plates, 500 iron and a zero balance.
+3. The lab opens the market with 1,200 steel and 1,500 iron plates on hand. Leave **Steel plate** at 100 and **Buy copper with proceeds** enabled.
+4. Choose **Queue shipment**. You can pause, resume or cancel under **Orders**. After the first departure, **History** should show 325 copper at a zero credit balance. Open **Inventory** to check the plates. Use **Open market** to return.
+5. The steel quote has dropped from 6.50 to 5.50. Queue another 100 steel to see the effect of selling into a falling market. An idle cycle lets the price recover. Clear the checkbox to bank credits and buy copper separately.
 
-In a regular game, research **Orbital trade** after space science and processing units. The research takes 100 units of automation, logistic, chemical and space science at 30 seconds each. Craft a terminal with 50 steel plates, 20 advanced circuits, 5 processing units and 2 steel chests. Place it on Nauvis. Only the lab scenario grants a free building or supplies.
+A departure takes place every 15 game seconds in the lab and every five game minutes in regular play. The clock runs on shared boundaries, so your first wait may be shorter.
 
-## Limits
+## Regular play
 
-- A single 48-slot inventory holds both exports and imports. The belts on the sprite are decorative. Use filtered inserters to sort cargo.
-- Sell normal-quality cargo in lots of 100 iron or 20 steel. After 10% freight these pay 90 or 117 credits. All terminals in the same force share one account.
-- Buying spends as many credits as available capacity allows at 1.80 per copper plate. Charges apply to delivered goods only.
-- No delivery delay, order queue, price history, NPCs or automatic trading yet. The building is static. Placement uses a pressure condition of 1,000 hPa. Other mods could add matching surfaces.
+Research **Orbital trade** after space science and processing units. The research takes 100 units of automation, logistic, chemical and space science at 30 seconds each. Craft a terminal with 50 steel plates, 20 advanced circuits, 5 processing units and 2 steel chests. Place it on Nauvis. Only the lab scenario grants a free building or supplies.
+
+- All terminals on a force share credits, quotes and **one pending order**. An open window requires the character to stay within reach. Closing it leaves orders intact.
+- Use the slider or the minus and plus buttons. Export 1–10 lots of 100 iron or 20 steel. A linked import uses only the sale proceeds after 10% freight. Separate copper orders allow 1–1,000 plates within budget.
+- Each order settles against the quote at departure. A paused order can encounter different prices after resuming. Missing export cargo or a blocked standalone purchase retries next cycle. An import that fits only partly leaves unspent credits and completes once. Removing the terminal cancels its pending shipment.
+- One 48-slot inventory stores all cargo. The two belts on the sprite are decorative. Use filtered inserters. Only normal quality is traded. Placement uses a pressure condition of 1,000 hPa.
+- The graph keeps 12 quotes per commodity. The ledger keeps 50 completed trades. All transactions are manual. Automatic rules, separate physical ports and contracts are future work.
 
 ## Regression tests
 
