@@ -8,16 +8,18 @@ script.on_init(function()
   local e=s.create_entity{name=terminal,position=pos,force="player"}
   storage.checkpoint=e
   e.insert{name="steel-plate",count=100}
+  e.force.research_all_technologies()
+  C.invalidate()
   local b=bookFor(e.force.index)
-  assert(market.queue(b,e,"steel",1,false))
+  assert(market.queue(b,e,"steel-plate",20,false))
   market.depart(b,e.force.index)
-  assert(market.queue(b,e,"copper",65,false))
+  assert(market.queue(b,e,"copper-plate",65,true))
 end)
 script.on_event(defines.events.on_tick,function()
   local e=storage.checkpoint
   local b=bookFor(e.force.index)
   assert(e.valid and e.get_item_count("steel-plate")==80 and b.balance==11700)
-  assert(#b.history==1 and b.prices.steel==630 and b.order.entity==e)
+  assert(#b.history==1 and b.prices["steel-plate"]==630 and b.order.entity==e)
   market.depart(b,e.force.index)
   market.depart(b,e.force.index)
   assert(e.get_item_count("copper-plate")==65 and b.balance==0 and #b.history==2 and not b.order)

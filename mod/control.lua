@@ -1,6 +1,17 @@
+local C=require("catalog")
 local market = require("market")
 local ui = require("ui")
 local terminal = "gx-trading-terminal"
+local function cancelUnavailableOrders()
+  for index,b in pairs(storage.books) do
+    local force=game.forces[index]
+    if b.order and force and not market.allowed(b.order,force) then
+      b.order=nil
+      b.notice="Catalog changed. Order cancelled."
+    end
+  end
+end
+
 local function init()
   storage.books = storage.books or {}
   storage.views = storage.views or {}
@@ -8,6 +19,8 @@ local function init()
     storage.books[index] = storage.books[index] or market.new(balance)
   end
   storage.accounts=nil
+  C.reset()
+  for _,b in pairs(storage.books) do market.upgrade(b) end
   storage.interval=script.level.level_name=="exchange-lab" and 15 or 300
 end
 script.on_init(init)
@@ -27,9 +40,12 @@ local function close(p)
   if v and v.frame.valid then v.frame.destroy() end
   local old=p.gui.relative.gx_exchange
   if old then old.destroy() end
+  local win=p.gui.screen.gx_window
+  if win then win.destroy() end
 end
 script.on_configuration_changed(function()
   init()
+  cancelUnavailableOrders()
   for _,p in pairs(game.players) do close(p) end
 end)
 
@@ -39,10 +55,14 @@ end
 
 local function open(p,e)
   if not accessible(p,e) then return end
+  C.invalidate()
   p.opened=nil
   close(p)
   local frame=p.gui.screen.add{type="frame",name="gx_window",direction="vertical"}
-  local s={frame=frame,entity=e,key="steel",tab="Market",lots=5,swap=true}
+  local list=C.for_force(p.force)
+  local key=list["steel-plate"] and "steel-plate" or "iron-plate"
+  local s={frame=frame,entity=e,key=key,tab="Market",amount=100,swap=true,buy=false,
+    page=1,sort=1,query="",only=false,group=1,target="copper-plate"}
   storage.views[p.index]=s
   ui.draw(s,bookFor(p.force.index),remaining())
   frame.force_auto_center()
@@ -56,7 +76,13 @@ local function update(index,redraw)
     elseif not s.frame.valid or not accessible(p,s.entity) then close(p)
     elseif not index or p.force.index==index then
       local refresh=redraw and ui.draw or ui.refresh
-      refresh(s,bookFor(p.force.index),remaining())
+      local book=bookFor(p.force.index)
+      refresh(s,book,remaining())
+      if not redraw and s.tab=="Market" and game.tick%120==0 then
+        local inv=s.entity.get_inventory(defines.inventory.chest)
+        local contents=serpent.line(inv.get_contents())
+        if contents~=s.lastContents then s.lastContents=contents;ui.list(s,book) end
+      end
     end
   end
 end
@@ -100,19 +126,50 @@ local function input(event)
   end
   local index=p.force.index
   local b=bookFor(index)
-  if id=="lots" or id=="plus" or id=="minus" or id=="swap" then
+  if id=="search" or id=="clear" or id=="group" or id=="sort" or id=="only" or id=="prev" or id=="next" then
+    if id=="search" then s.query=el.text
+    elseif id=="clear" then s.query=""; s.search.text=""
+    elseif id=="only" then s.only=el.state
+    elseif id=="group" or id=="sort" then s[id]=el.selected_index end
+    s.page=(id=="prev" and s.page-1) or (id=="next" and s.page+1) or 1
+    ui.list(s,b)
+    return
+  elseif id=="lots" or id=="plus" or id=="minus" or id=="swap" or id=="amount" or id=="max" then
+    local limit=C.get(s.key).limit
     if id=="swap" then s.swap=el.state
-    elseif id=="lots" then s.lots=el.slider_value
-    else s.lots=math.min(market.goods[s.key].limit,math.max(1,s.lots+(id=="plus" and 1 or -1))) end
+    elseif id=="amount" then
+      local n=tonumber(el.text)
+      s.invalid=not n or n<1 or n>limit or n%1~=0
+      if not s.invalid then s.amount=n end
+    else
+      if id=="lots" then s.amount=el.slider_value
+      elseif id=="max" then
+        local inv=s.entity.get_inventory(defines.inventory.chest)
+        s.amount=s.buy and math.min(math.floor(b.balance/market.price(b,s.key,true)),inv.get_insertable_count(s.key)) or market.stock(inv,s.key)
+      else s.amount=s.amount+(id=="plus" and 1 or -1) end
+      s.amount=math.max(1,math.min(limit,s.amount))
+      s.invalid=false
+      s.quantity.text=tostring(s.amount)
+    end
     ui.refresh(s,b,remaining())
     return
-  elseif market.goods[id] then
-    s.key=id
-    s.lots=id=="copper" and math.min(1000,math.max(1,math.floor(b.balance/b.prices.copper))) or 5
+  elseif id:sub(1,5)=="pick:" then
+    local k=id:sub(6)
+    if not C.for_force(p.force)[k] then return end
+    s.key=k
+    s.amount=C.get(k).stack
+  elseif id=="buy" or id=="sell" then
+    s.buy=id=="buy"
+    if s.buy then s.amount=math.max(1,math.min(s.amount,math.floor(b.balance/market.price(b,s.key,true)))) end
+  elseif id=="pin" then
+    s.target=s.key
+    s.swap=true
+    s.buy=false
+    s.query="";s.group=1;s.only=false;s.page=1
   elseif id=="Market" or id=="Orders" or id=="History" then s.tab=id
-  elseif id=="queue" and not b.order then
-    if s.key=="copper" and s.lots*b.prices.copper>b.balance then return end
-    if market.queue(b,s.entity,s.key,s.lots,s.swap) then s.tab="Orders" end
+  elseif id=="queue" and not b.order and not s.invalid then
+    local target=not s.buy and s.swap and s.target~=s.key and s.target or nil
+    if market.queue(b,s.entity,s.key,s.amount,s.buy,target) then s.tab="Orders" end
     update(index,true)
     return
   elseif (id=="cancel" or id=="pause") and b.order then
@@ -123,7 +180,7 @@ local function input(event)
   end
   ui.draw(s,b,remaining())
 end
-script.on_event({defines.events.on_gui_click,defines.events.on_gui_value_changed,defines.events.on_gui_checked_state_changed},function(event)
+script.on_event({defines.events.on_gui_click,defines.events.on_gui_value_changed,defines.events.on_gui_checked_state_changed,defines.events.on_gui_text_changed,defines.events.on_gui_selection_state_changed},function(event)
   local el=event.element
   if not el or not el.valid then return end
   if event.name==defines.events.on_gui_click and el.type~="button" and el.type~="sprite-button" then return end
@@ -143,6 +200,7 @@ script.on_event({defines.events.on_player_changed_force,defines.events.on_player
   close(game.get_player(event.player_index))
 end)
 script.on_event(defines.events.on_forces_merged,function(event)
+  C.invalidate()
   local dest=bookFor(event.destination.index)
   local src=storage.books[event.source_index]
   if src then
@@ -150,4 +208,20 @@ script.on_event(defines.events.on_forces_merged,function(event)
     storage.books[event.source_index]=nil
     update(event.destination.index,true)
   end
+end)
+
+local function catalogChanged()
+  C.invalidate()
+  cancelUnavailableOrders()
+  for id,s in pairs(storage.views) do
+    local list=C.for_force(game.get_player(id).force)
+    if not list[s.key] then s.key="iron-plate";s.amount=100 end
+    if not list[s.target] then s.target="copper-plate" end
+    s.page=1
+  end
+  update(nil,true)
+end
+script.on_event({defines.events.on_research_finished,defines.events.on_research_reversed,defines.events.on_force_reset},catalogChanged)
+script.on_event(defines.events.on_runtime_mod_setting_changed,function(e)
+  if e.setting=="gx-catalog" then catalogChanged() end
 end)

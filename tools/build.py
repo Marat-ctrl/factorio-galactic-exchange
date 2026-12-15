@@ -13,6 +13,7 @@ out.mkdir(exist_ok=True)
 files = {p.relative_to(src).as_posix(): p for p in src.rglob("*")
          if p.suffix in {".lua", ".json", ".cfg"}}
 files.update({
+    "changelog.txt": src / "changelog.txt",
     "graphics/terminal.png": art / "64/terminal.png",
     "graphics/credit.png": art / "64/credit.png",
     "graphics/terminal-south.png": art / "terminal-south.png",

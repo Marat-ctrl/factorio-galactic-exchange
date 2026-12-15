@@ -18,12 +18,41 @@ script.on_nth_tick(611,function()
   local s=storage.views[p.index]
   local inv=s.entity.get_inventory(defines.inventory.chest)
   inv.insert{name="steel-plate",count=100}
-  press(p,"iron")
+  local function change(id,value)
+    local el=assert(find(p.gui.screen.gx_window,id),id)
+    local event
+    if el.type=="textfield" then el.text=value;event=defines.events.on_gui_text_changed
+    elseif el.type=="drop-down" then el.selected_index=value;event=defines.events.on_gui_selection_state_changed
+    else el.state=value;event=defines.events.on_gui_checked_state_changed end
+    script.get_event_handler(event){name=event,element=el,player_index=p.index}
+  end
+  change("search","blue circuit")
+  press(p,"pick:processing-unit")
+  press(p,"buy")
+  press(p,"pin")
+  assert(s.target=="processing-unit" and not s.buy)
+  press(p,"next")
+  assert(s.page==2)
+  change("sort",3)
+  change("group",2)
+  change("group",1)
+  change("sort",1)
+  change("search","copper plate")
+  press(p,"pick:copper-plate")
+  press(p,"buy")
+  press(p,"pin")
+  change("search","iron plate")
+  press(p,"pick:iron-plate")
   press(p,"plus")
-  assert(s.key=="iron" and s.lots==6)
-  press(p,"steel")
+  assert(s.key=="iron-plate" and s.amount==101)
+  press(p,"clear")
+  change("only",true)
+  press(p,"pick:steel-plate")
+  change("amount","0")
+  assert(not s.submit.enabled)
+  change("amount","100")
   press(p,"minus")
-  assert(s.lots==4)
+  assert(s.amount==99)
   press(p,"plus")
   press(p,"queue")
   assert(b.order and s.tab=="Orders" and inv.get_item_count("steel-plate")==100)
@@ -44,4 +73,16 @@ script.on_nth_tick(611,function()
   assert(p.gui.screen.gx_window)
   inv.clear()
   log("GX PASS: actual GUI event handler, tabs, queue, pause, cancel, settlement, inventory, reopen")
+end)
+
+-- Only the setting's owning mod can switch modes in a running test.
+script.on_nth_tick(2,function()
+  if game.tick~=2 then return end
+  local f=game.get_player(1).force
+  assert(not C.for_force(f)["processing-unit"])
+  settings.global["gx-catalog"]={value="all"}
+  assert(C.for_force(f)["processing-unit"] and C.for_force(f)["holmium-ore"])
+  settings.global["gx-catalog"]={value="research"}
+  assert(not C.for_force(f)["processing-unit"])
+  log("GX PASS: switching to all items and back before research")
 end)

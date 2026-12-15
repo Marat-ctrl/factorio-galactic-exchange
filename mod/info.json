@@ -1,10 +1,10 @@
 {
   "name": "galactic-exchange",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "title": "Galactic Exchange",
   "author": "Marat-ctrl",
   "homepage": "https://github.com/Marat-ctrl/factorio-galactic-exchange",
-  "description": "Trade surplus iron and steel for credits and import copper through a freight terminal on Nauvis. Dynamic prices, shipment orders and a shared trading ledger.",
+  "description": "Buy and sell items from your researched recipes or open the full catalog. Search by name, compare prices and schedule shipments on Nauvis.",
   "factorio_version": "2.1",
   "dependencies": ["base >= 2.1.0", "space-age >= 2.1.0"],
   "space_travel_required": true

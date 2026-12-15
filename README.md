@@ -1,68 +1,51 @@
-![Trading terminal between the iron and copper lines in Exchange Lab](screenshots/terminal.png)
+![The trading terminal between two production lines in Exchange Lab](screenshots/terminal.png)
 
 # Galactic Exchange
 
-A trading mod for **Factorio: Space Age 2.1**. Turn surplus iron and steel into copper. Sell the same cargo repeatedly and buyers offer less. Switch products or wait for demand to recover.
+Buy and sell goods from a trading terminal on Nauvis in **Factorio: Space Age 2.1**. Turn surplus steel into copper for a stalled circuit line, save the credits for later or choose a different import for the next shipment.
 
-**[Build and play 0.2.0](PLAYTEST.md)** · [Try the browser demo](https://marat-ctrl.github.io/factorio-galactic-exchange/) · [Market rules](ECONOMY.md) · [Report a problem](https://github.com/Marat-ctrl/factorio-galactic-exchange/issues/new)
+**[Build and play 0.3.0](PLAYTEST.md)** · [Market rules](ECONOMY.md) · [Changelog](mod/changelog.txt) · [Report a problem](https://github.com/Marat-ctrl/factorio-galactic-exchange/issues/new)
+
+## Choose what you can trade
+
+The catalog follows your team's research by default. Change **Settings → Mod settings → Map → Trading catalog** at any time.
+
+| Mode | Available goods |
+| --- | --- |
+| **Unlock with research** | Products from enabled recipes, basic raw materials and resources unlocked by relevant research or planetary discoveries. |
+| **All items** | The full catalog as soon as you have a terminal. Exchange Lab always uses this mode. |
+
+The full catalog has **283 tradable items** in our Space Age 2.1.25 test installation, including science packs, machinery and filled barrels. Each item supports both buying and selling. Trade uses normal quality. Loose fluids, blueprints and cursor tools stay out of the market.
+
+![Market showing stock, prices and a steel sale with a linked copper purchase](screenshots/market.png)
 
 ## Your first shipment
 
-Open **Exchange Lab** and queue 100 steel plates. At the opening quote of 6.50, you earn 585 credits after freight. Leave **Buy copper with proceeds** enabled and the first shipment delivers 325 copper plates. The next steel quote drops to 5.50.
+1. Start **Exchange Lab** with 1,200 steel and 1,500 iron plates in the terminal. Leave **Sell** at 100 steel and **Buy with proceeds** enabled.
+2. Select **Queue shipment**. At the opening quote of 6.50 per plate, you earn 585 credits after freight. The first shipment buys **325 copper plates**.
+3. Open **History** to check the trade. Select **Inventory** to move the copper into your factory.
+4. To import something else, select **Buy**, search for an item such as `green circuit` and choose **Set as import**. Select the goods you want to sell and review the estimate before you queue.
 
-![Market tab with a twelve-quote steel chart and a live freight estimate](screenshots/market.png)
-
-The screenshot shows the same market after eight trades and three idle cycles. Steel has recovered to 4.24. At that price, 100 steel buys 196 copper. Selling the 500 iron plates it took to make that steel would buy 211 copper instead.
+The screenshot above shows the lab after eight shipments and three idle cycles. Steel now sells for 4.24 and copper costs 1.89. The same 100 steel would bring back 202 copper.
 
 | Tab | What you can do |
 | --- | --- |
-| **Market** | Compare quotes, adjust the quantity and preview the fee, delivery and remaining credits. |
-| **[Orders](screenshots/orders.png)** | Pause, resume or cancel the shared shipment before departure. |
-| **[History](screenshots/history.png)** | Check the last 50 settlements for cargo, freight and balance changes. |
+| [Market](screenshots/catalog.png) | Search by item name, filter by category or stock, compare prices and enter an exact quantity. |
+| [Orders](screenshots/orders.png) | Pause, resume or cancel the shared shipment before departure. |
+| [History](screenshots/history.png) | Review the last 50 settlements, including fees, deliveries and credit balances. |
 
-The lab runs a departure every **15 seconds**. Regular play uses **five game minutes** and requires Orbital trade research. The current build supports one pending order per force, one shared terminal inventory per building and normal-quality plates only.
+![Eight shipments and the resulting credit balance in Exchange Lab](screenshots/history.png)
 
-## Browser challenge · Can you restart the circuit line in four shipments?
+Regular play requires **Orbital trade** research. Shipments depart every **five game minutes** or every **15 seconds** in the lab. Each team shares a balance and one pending order. Prices for new goods are fixed and provisional. Only iron, steel and copper respond to trade volume.
 
-Your copper belt is empty. Your iron chests are full. You can sell 500 iron plates now or smelt them into 100 steel plates. Steel pays more on the first run. By the third, your biggest buyer has enough.
+## Try the original browser challenge
 
-1. Leave the export slider at 500 and ship steel twice.
-2. Compare the payouts. Pick a cargo for the next two shipments.
-3. Try to bring home **1,000 copper plates**. Reset and see how little iron you can spare while still hitting the target.
+[Play online](https://marat-ctrl.github.io/factorio-galactic-exchange/) or [download the HTML file](https://github.com/Marat-ctrl/factorio-galactic-exchange/raw/refs/heads/main/index.html). This separate three-item prototype gives you four shipments to bring home 1,000 copper plates. Start with two steel shipments, then compare the return on selling iron directly.
 
-The demo runs locally in your browser. You can also [download the single HTML file](https://github.com/Marat-ctrl/factorio-galactic-exchange/raw/refs/heads/main/index.html) and play offline.
+## Help balance the catalog
 
-```mermaid
-flowchart LR
-  O[Iron ore] --> F[Smelting]
-  F --> R[Factory reserve] --> E[Electronic circuits]
-  F --> X{Surplus}
-  X --> I[Iron plates]
-  X --> S[Smelt again] --> T[Steel plates]
-  I --> B[Exchange]
-  T --> B
-  B --> C[Credits] --> M[Copper imports] --> W[Copper cable] --> E
-  B -. Falling demand .-> X
-```
+[Open an issue](https://github.com/Marat-ctrl/factorio-galactic-exchange/issues/new) if an item unlocks too early, a recipe makes unlimited credits or you find an unexpected price. Include the catalog mode, item name and any other active mods.
 
-## From one terminal to a galactic economy
+All screenshots on this page come from Factorio 2.1.25 running Exchange Lab. A test driver queued trades through the mod's interface handlers. The terminal sprite and credit icon originated in ImageGen. [Art notes](ART.md) · [Earlier concepts](art/exchange/)
 
-| Phase | What you build | What we want to test |
-|---|---|---|
-| A · Dynamic market | A terminal with shared storage, price history and a shipment queue | Do prices change what you produce? Can a save reload without duplicating cargo? |
-| B · Supply contracts | Automated deliveries, circuit controls and dedicated reserves | Can a factory fulfill recurring orders unattended and recover from a missed delivery? |
-| C · Corporate economy | A supply network linking producers to an orbital shipyard | Can a shortage spread between companies and resolve when supply returns? |
-
-Trade stays optional throughout Space Age. The long-term goal is to fund and supply an orbital shipyard across several industries.
-
-## Trade ledger
-
-![History tab with eight settled shipments in Exchange Lab](screenshots/history.png)
-
-The screenshots on this page were captured in Factorio 2.1.25 using the Exchange Lab scenario. The test driver queued trades through the mod’s interface handlers. [Earlier artwork and interface concepts](art/exchange/) are archived separately.
-
-## Help shape the market
-
-[Open an issue](https://github.com/Marat-ctrl/factorio-galactic-exchange/issues/new) with your export volume, cargo choices and final copper count. Which shipment made you change your strategy? If you found a single strategy that always wins, we'd like to hear about it.
-
-Independent fan project. The terminal sprite and credit icon originated in ImageGen. [Art notes](ART.md).
+Independent fan project.

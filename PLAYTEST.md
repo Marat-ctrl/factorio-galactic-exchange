@@ -1,31 +1,37 @@
-# Galactic Exchange 0.2.0
+# Galactic Exchange 0.3.0
 
-Tested with Factorio 2.1.25, Steam for Mac ARM64 and Space Age. The mod and browser demo have separate economies.
+Tested on Factorio 2.1.25 with Space Age on a Mac running the Steam version. The interface is in English.
 
-## Run Exchange Lab
+## Build and launch
 
-1. Run `python3 tools/build.py` from the repository root. Copy `dist/galactic-exchange_0.2.0.zip` into a separate test mod directory without unpacking it.
-2. Start the game with `--mod-directory "/path/to/test-mods" --load-scenario galactic-exchange/exchange-lab`. Keep Space Age enabled.
-3. The lab opens the market with 1,200 steel and 1,500 iron plates on hand. Leave **Steel plate** at 100 and **Buy copper with proceeds** enabled.
-4. Choose **Queue shipment**. You can pause, resume or cancel under **Orders**. After the first departure, **History** should show 325 copper at a zero credit balance. Open **Inventory** to check the plates. Use **Open market** to return.
-5. The steel quote has dropped from 6.50 to 5.50. Queue another 100 steel to see the effect of selling into a falling market. An idle cycle lets the price recover. Clear the checkbox to bank credits and buy copper separately.
+1. From the repository root, run `python3 tools/build.py`. Copy `dist/galactic-exchange_0.3.0.zip` into your test mod directory. Keep the ZIP intact. Use a copy of your save when testing an upgrade.
+2. Keep Space Age enabled. To try the included scenario, launch Factorio with `--mod-directory "/path/to/test-mods" --load-scenario galactic-exchange/exchange-lab`.
+3. Exchange Lab opens a terminal containing 1,200 steel and 1,500 iron plates. Select **Queue shipment** with the default 100 steel and **Buy with proceeds** enabled.
+4. Watch the timer under **Orders**. After departure, **History** should show 325 copper delivered and a zero balance. Open **Inventory** to check the plates. Use **Open market** to return.
 
-A departure takes place every 15 game seconds in the lab and every five game minutes in regular play. The clock runs on shared boundaries, so your first wait may be shorter.
+The lab always opens the full catalog and runs a departure every 15 game seconds. Regular play uses five game minutes. All terminals depart on the same clock, so your first wait may be shorter.
 
 ## Regular play
 
-Research **Orbital trade** after space science and processing units. The research takes 100 units of automation, logistic, chemical and space science at 30 seconds each. Craft a terminal with 50 steel plates, 20 advanced circuits, 5 processing units and 2 steel chests. Place it on Nauvis. Only the lab scenario grants a free building or supplies.
+Research **Orbital trade** after space science and processing units. The technology takes 100 units each of automation, logistic, chemical and space science at 30 seconds per unit. Craft a terminal with 50 steel plates, 20 advanced circuits, 5 processing units and 2 steel chests. Place it on Nauvis. The building occupies 5 × 5 tiles and requires 1,000 hPa.
 
-- All terminals on a force share credits, quotes and **one pending order**. An open window requires the character to stay within reach. Closing it leaves orders intact.
-- Use the slider or the minus and plus buttons. Export 1–10 lots of 100 iron or 20 steel. A linked import uses only the sale proceeds after 10% freight. Separate copper orders allow 1–1,000 plates within budget.
-- Each order settles against the quote at departure. A paused order can encounter different prices after resuming. Missing export cargo or a blocked standalone purchase retries next cycle. An import that fits only partly leaves unspent credits and completes once. Removing the terminal cancels its pending shipment.
-- One 48-slot inventory stores all cargo. The two belts on the sprite are decorative. Use filtered inserters. Only normal quality is traded. Placement uses a pressure condition of 1,000 hPa.
-- The graph keeps 12 quotes per commodity. The ledger keeps 50 completed trades. All transactions are manual. Automatic rules, separate physical ports and contracts are future work.
+Open **Settings → Mod settings → Map → Trading catalog**. The default **Unlock with research** uses your team's enabled recipes and resource discoveries. **All items** lets you trade late-game goods as soon as the terminal is available. The terminal research requirement stays in place. Switching back cancels a queued trade if either item becomes unavailable.
+
+## Using the market
+
+- Search by English item ID with spaces or hyphens. Try `processing-unit`, `processing unit` or `blue circuit`. Hover over an item to see its localized name and ID. Filter by category or **In stock**, then sort by stock, name or price.
+- **Sell** exports an exact quantity. Clear **Buy with proceeds** to keep the credits. Load goods before departure.
+- **Buy** spends saved credits. To fund a purchase with an export instead, select the desired import, choose **Set as import**, then select a different item to sell. Check the estimated delivery before queuing.
+- Enter a whole number or use the slider, **−**, **+** and **Max**. The order limit is ten stacks or 10,000 units, whichever is smaller.
+- A terminal has one shared 48-slot inventory. Use filtered inserters to route imports. The belts in the sprite are decorative. Keep the character within reach to use the window. Closing the window leaves orders intact.
+- Use **Orders** to pause, resume or cancel. All terminals on a force share credits, quotes and one pending order. See [market rules](ECONOMY.md) for what happens if cargo or space runs out.
 
 ## Regression tests
 
-Copy `tests/control.lua` into `scenarios/gx-test/control.lua` under a disposable Factorio write-data directory. Use the same test mod directory as above. Run Factorio with `--test-scenario gx-test --check-unused-prototype-data`. Success requires a zero exit status and the final pass message. The scenario exercises research unlocks, hand crafting, placement, the GUI lifecycle, quality, inventory capacity, settlement and mining. It directly calls the shipped market module with a separate account table.
+Copy `tests/control.lua` into `scenarios/gx-test/control.lua` under a disposable Factorio write-data directory. Use the packaged mod and default research mode. Run Factorio with `--test-scenario gx-test --check-unused-prototype-data`. Check the exit status and the final pass message. This scenario checks research, hand crafting, placement, opening and closing the market, protected items, settlement, capacity and mining. It buys and sells one of each catalog item through the shipped market module using a separate test account.
 
-For the button-handler check, extract a second copy of the mod in a separate test directory, append `tests/gui.lua` to that copy's `control.lua` and run the same scenario. This invokes the registered click handler against live GUI elements and checks the shared balance and inventory. Never ship this instrumented copy.
+For the interface test, extract a fresh copy of the mod in a separate test mod directory. Append `tests/gui.lua` to that copy's `control.lua` and run the same scenario. This switches catalog modes before research and calls the game's registered handlers on live GUI elements. It covers search, filters, quantity validation, a linked purchase, pausing, cancellation, settlement and the inventory shortcut.
 
-For persistence, use another fresh disposable copy and append only `tests/persistence.lua` to its `control.lua`. Run `--create /absolute/path/to/new-checkpoint.zip`, then `--test-save /absolute/path/to/new-checkpoint.zip` with that same test mod. This fixture replaces initialization for the test. It sells one lot before saving and verifies that the remaining steel and credits survive a new process before spending the credits.
+For persistence, use another fresh disposable copy and append only `tests/persistence.lua` to its `control.lua`. Run `--create /absolute/path/to/new-checkpoint.zip`, then `--test-save /absolute/path/to/new-checkpoint.zip` with that same test mod. The fixture sells 20 steel and queues a purchase of 65 copper before saving. It checks the balance, quote, ledger and pending order after reload, then advances two departures to rule out duplicate delivery.
+
+Keep all instrumented builds out of the release ZIP.

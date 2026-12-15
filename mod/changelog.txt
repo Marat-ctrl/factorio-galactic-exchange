@@ -1,0 +1,9 @@
+---------------------------------------------------------------------------------------------------
+Version: 0.3.0
+  Features:
+    - Trade normal-quality items from a searchable catalog with categories and stock filters.
+    - Unlock goods through research or enable all items in map settings.
+    - Buy and sell in single units and choose an import to fund with export proceeds.
+  Changes:
+    - Preserve credits, orders and history from version 0.2.0.
+    - Use fixed reference prices for new commodities.
