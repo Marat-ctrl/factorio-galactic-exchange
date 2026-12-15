@@ -8,6 +8,14 @@ A dynamic trading market for **Factorio: Space Age**. Sell surplus production, b
 
 > **Design stage.** The standalone demo is playable today. There is no installable Factorio mod yet. English is the project's working language.
 
+## Inside the trading terminal
+
+[![Market interface concept showing steel prices, freight and a copper purchase](art/exchange/source/market.png)](art/exchange/)
+
+**[Explore the interface and sprite pack](art/exchange/)** · [View all 18 icons](art/exchange/preview.png)
+
+This mockup shows how a player could queue a shipment from the factory floor. The pack includes a static terminal, transparent icons in three sizes and design notes for Market, Orders and History.
+
 ## Can you restart the circuit line in four shipments?
 
 Your copper belt is empty. Your iron chests are full. You can sell 500 iron plates now or smelt them into 100 steel plates. Steel pays more on the first run. By the third, your biggest buyer has enough.
@@ -47,4 +55,4 @@ Trade stays optional throughout Space Age. The long-term goal is to fund and sup
 
 [Open an issue](https://github.com/Marat-ctrl/factorio-galactic-exchange/issues/new) with your export volume, cargo choices and final copper count. Which shipment made you change your strategy? If you found a single strategy that always wins, we'd like to hear about it.
 
-Independent fan project. The banner and terminal concept were created with ImageGen.
+Independent fan project. The banner, interface concept and sprites were created with ImageGen.
