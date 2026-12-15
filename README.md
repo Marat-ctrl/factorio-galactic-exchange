@@ -4,7 +4,7 @@
 
 Buy and sell goods from a trading terminal on Nauvis in **Factorio: Space Age 2.1**. Turn surplus steel into copper for a stalled circuit line, save the credits for later or choose a different import for the next shipment.
 
-**[Build and play 0.3.0](PLAYTEST.md)** · [Market rules](ECONOMY.md) · [Changelog](mod/changelog.txt) · [Report a problem](https://github.com/Marat-ctrl/factorio-galactic-exchange/issues/new)
+**[Download 0.3.0 on Factorio Mods](https://mods.factorio.com/mod/galactic-exchange)** · **[Roadmap](ROADMAP.md)** · [Build and play](PLAYTEST.md) · [Market rules](ECONOMY.md) · [Changelog](mod/changelog.txt) · [Report a problem](https://github.com/Marat-ctrl/factorio-galactic-exchange/issues/new)
 
 ## Choose what you can trade
 
@@ -41,6 +41,10 @@ Regular play requires **Orbital trade** research. Shipments depart every **five 
 ## Try the original browser challenge
 
 [Play online](https://marat-ctrl.github.io/factorio-galactic-exchange/) or [download the HTML file](https://github.com/Marat-ctrl/factorio-galactic-exchange/raw/refs/heads/main/index.html). This separate three-item prototype gives you four shipments to bring home 1,000 copper plates. Start with two steel shipments, then compare the return on selling iron directly.
+
+## Roadmap
+
+The proposed next step for **0.4.0** is recurring shipments with stock reserves. Keep enough steel for your factory and automatically trade the surplus for copper. [See the roadmap for automation, circuit controls and supply contracts](ROADMAP.md).
 
 ## Help balance the catalog
 
