@@ -1,5 +1,5 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Galactic Exchange · Наувис</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galactic Exchange · Nauvis</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;padding:4vw 4%;max-width:1280px;background:#14212b;color:#e6eff3;font:17px/1.5 "Avenir Next",Arial,sans-serif}
 header,section,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
@@ -13,8 +13,8 @@ section{align-items:stretch}article{flex:1 1 300px}input{width:100%;accent-color
 footer{border-top:1px solid #486071;padding-top:18px;margin-top:22px}#log{margin-top:16px;font-variant-numeric:tabular-nums}#log p{padding:7px 0}
 </style>
 <header><h1>Galactic Exchange</h1><strong id="time"></strong></header>
-<p>Наувис · Верните в строй линию электроники. Доставьте 1 000 медных плит, сохраняя железо для сборки.</p>
-<main><svg viewBox="0 0 1080 300" role="img" aria-label="Руда идёт в плавку. Часть железа остаётся на заводе, остальное обмениваем через биржу на медь для электроники.">
+<p>Nauvis · Restart the circuit line. Deliver 1,000 copper plates, while keeping iron for assembly.</p>
+<main><svg viewBox="0 0 1080 300" role="img" aria-label="Ore is smelted into iron plates. The factory keeps some iron, the rest is traded for copper to make circuits.">
 <defs>
 <pattern id="belt" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M3 0L10 8L3 16" stroke="#7993a2" stroke-width="4" fill="none"/></pattern>
 <g id="plate"><path d="M-29 1L4 -14L29 -5V4L-4 19L-29 10Z" fill="currentColor"/><path d="M-29 1L-4 10L29 -5V4L-4 19L-29 10Z" opacity=".36"/><path d="M-29 1L-4 10L29 -5" fill="none" stroke="white" opacity=".65"/></g>
@@ -30,34 +30,34 @@ footer{border-top:1px solid #486071;padding-top:18px;margin-top:22px}#log{margin
 <use href="#stack" x="246" y="152"/><use href="#stack" x="468" y="64"/><use id="cargo" href="#stack" x="468" y="217"/><use href="#stack" x="826" y="217" color="#f89a66"/>
 <text x="650" y="232" style="fill:#ffbd62;font-size:44px">₡</text>
 <g transform="translate(997 64)"><rect x="-26" y="-19" width="52" height="38" rx="3" fill="#388574"/><path d="M-23 -10H-10L10 10H23M-23 11H-12M10 -10H23" stroke="#ffd48d" stroke-width="4" fill="none"/><rect x="-8" y="-8" width="16" height="16" fill="#15232c"/></g>
-<text x="75" y="94">Руда</text><text x="246" y="94">Железо</text><text x="468" y="133">Резерв</text><text x="468" y="160" id="type"></text><text x="650" y="160">Биржа</text><text x="826" y="160">Медь</text><text x="997" y="134">Электроника</text>
-<text x="75" y="222" class="qty">1 500</text><text x="246" y="222" class="qty">1 500</text><text x="694" y="48" class="qty" id="reserve"></text><text x="468" y="287" class="qty" id="units"></text><text x="650" y="287" class="qty" id="sum"></text><text x="826" y="287" class="qty" id="copper"></text>
+<text x="75" y="94">Iron ore</text><text x="246" y="94">Iron</text><text x="468" y="133">Reserve</text><text x="468" y="160" id="type"></text><text x="650" y="160">Exchange</text><text x="826" y="160">Copper</text><text x="997" y="134">Circuits</text>
+<text x="75" y="222" class="qty">1,500</text><text x="246" y="222" class="qty">1,500</text><text x="694" y="48" class="qty" id="reserve"></text><text x="468" y="287" class="qty" id="units"></text><text x="650" y="287" class="qty" id="sum"></text><text x="826" y="287" class="qty" id="copper"></text>
 <path fill="#76d6c6" d="M986 172L997 155L1008 172Z"/></svg></main>
-<section><article><label for="amount">Железо на экспорт · <output id="out"></output></label><input id="amount" type="range" min="100" max="1000" step="100" value="500"><p>Каждый рейс завод выпускает 1 500 плит. Минимум 500 остаётся на сборку.</p></article>
-<article><h2>Выручка за партию</h2><div id="choices"><button id="iron"></button><button id="steel"></button></div></article>
+<section><article><label for="amount">Iron for export · <output id="out"></output></label><input id="amount" type="range" min="100" max="1000" step="100" value="500"><p>Each shipment cycle produces 1,500 plates. At least 500 are reserved for assembly.</p></article>
+<article><h2>Net proceeds</h2><div id="choices"><button id="iron"></button><button id="steel"></button></div></article>
 <article><h2 id="goal"></h2><p id="quote"></p><small id="cash"></small></article></section>
-<footer><div class="row"><div class="row"><button id="send">Отправить груз</button><button id="skip">Пропустить рейс</button></div><button id="reset">Сначала</button></div>
-<div aria-live="polite" id="log"></div><small>Модель баланса · Рейс занимает 5 игровых минут. Фрахт 10% уже вычтен. Доступные кредиты автоматически идут на медь. Расход топлива и время плавки не учитываются.</small></footer>
+<footer><div class="row"><div class="row"><button id="send">Ship cargo</button><button id="skip">Skip shipment</button></div><button id="reset">Reset</button></div>
+<div aria-live="polite" id="log"></div><small>Balance prototype · Each cycle takes 5 in-game minutes. A freight fee of 10% is already deducted. All available credits go toward copper. Fuel costs and smelting time are excluded.</small></footer>
 <script>
-const el=id=>document.getElementById(id),set=(id,v)=>el(id).textContent=v,money=n=>(n/100).toFixed(2).replace('.',',')+' ₡'
+const el=id=>document.getElementById(id),set=(id,v)=>el(id).textContent=v,money=n=>(n/100).toFixed(2)+' ₡'
 let prices,turn,selected,balance,total,log
 function reset(){prices=[100,650,180];turn=balance=total=0;selected=1;log=[];el('amount').value=500;render()}
 function render(action){
- const n=+el('amount').value,q=[n,n/5],income=q.map((v,i)=>v*prices[i]*9/10),profit=income[selected],buy=Math.floor((balance+profit)/prices[2]),names=['Железо','Сталь']
+ const n=+el('amount').value,q=[n,n/5],income=q.map((v,i)=>v*prices[i]*9/10),profit=income[selected],buy=Math.floor((balance+profit)/prices[2]),names=['Iron','Steel']
  if(action){
  turn++
  if(action==='sale'){
  total+=buy;balance+=profit-buy*prices[2]
- log.unshift('Рейс '+turn+' · '+names[selected]+' × '+q[selected]+' за '+money(profit)+' → медь × '+buy)
- }else log.unshift('Рейс '+turn+' · Без сделки, спрос восстанавливается')
+ log.unshift('Shipment '+turn+' · '+names[selected]+' × '+q[selected]+' for '+money(profit)+' → copper × '+buy)
+ }else log.unshift('Shipment '+turn+' · No trade, demand recovers')
  prices=prices.map((p,i)=>i===2?Math.max(180,Math.min(300,p+(action==='sale'?Math.ceil(buy/25):0)-5)):action==='sale'&&selected===i?Math.max([50,325][i],p-n/100*[3,20][i]):Math.min([100,650][i],p+[5,33][i]))
  return render()
  }
- set('time','Рейс '+(turn+1)+' · '+turn*5+' мин');set('out',n+' плит');set('reserve',1500-n+' плит на завод');set('type',names[selected]);set('units',q[selected]+' шт.');set('sum',money(profit));set('copper','+'+buy+' шт.')
+ set('time','Shipment '+(turn+1)+' · '+turn*5+' min');set('out',n+' plates');set('reserve',1500-n+' plates reserved');set('type',names[selected]);set('units',q[selected]+ ' plates');set('sum',money(profit));set('copper','+'+buy+ ' plates')
  el('cargo').style.color=selected?'#99b6ce':'#edf5fa'
  ;['iron','steel'].forEach((id,i)=>{el(id).innerHTML=names[i]+' × '+q[i]+'<br><b>'+money(income[i])+'</b>';el(id).setAttribute('aria-pressed',selected===i)})
- set('goal',total>=1000?'Цель достигнута · '+total:'Медь · '+total+' / 1 000');set('quote','Цена меди '+money(prices[2])+' за плиту');set('cash','Остаток на счёте '+money(balance))
- el('log').innerHTML=log.slice(0,4).map(v=>'<p>'+v+'</p>').join('')||'<p>Сравните выручку. Чем чаще вы продаёте один товар, тем меньше за него платят.</p>'
+ set('goal',total>=1000?'Target reached · '+total:'Copper · '+total+' / 1,000');set('quote','Copper price '+money(prices[2])+' per plate');set('cash','Credit balance '+money(balance))
+ el('log').innerHTML=log.slice(0,4).map(v=>'<p>'+v+'</p>').join('')||'<p>Compare the payouts. The more often you sell the same product, the less buyers pay.</p>'
 }
 el('amount').oninput=()=>render()
 ;['iron','steel'].forEach((id,i)=>el(id).onclick=()=>{selected=i;render()})
