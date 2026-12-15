@@ -1,14 +1,14 @@
-# Торговый терминал
+# Trading terminal
 
-![Концепт терминала с двумя грузовыми линиями](art/terminal.png)
+![Trading terminal concept and two approximate side views](art/terminal.png)
 
-Игрок должен с высоты понять, куда подать железо и где забрать медь. Оранжевая линия ведёт под захват крана, бирюзовая выходит из ангара. Направление дублируют стрелки на полу. Антенна выделяет торговый узел среди печей.
+From the factory view, players should immediately see where iron goes in and copper comes out. The orange lane feeds the crane. The teal lane leaves the warehouse. Floor arrows reinforce the direction without relying on color. A satellite dish distinguishes the terminal from nearby furnaces.
 
-## От эскиза к зданию
+## From sketch to in-game building
 
-1. **ImageGen** задаёт силуэт, материалы и палитру. Боковые виды на листе приблизительные.
-2. **Blender** даёт одну согласованную геометрию. Начать с габарита 5 × 5 клеток, проверить подъезд конвейеров и доступ манипуляторов. Отдельно собрать корпус, захват, антенну и груз. Упростить ограждения, если они теряются при игровом масштабе.
-3. **Рендер** из одной сцены с фиксированной камерой и светом. Отдельные слои для корпуса, тени и подсветки. Для первого теста хватит статичной модели и лампы состояния. Позже добавить цикл захвата с пустым обратным ходом.
-4. **В игре** проверить читаемость днём, ночью и в плотной застройке. Сопоставить пятно здания с областью столкновений. Если раздельные порты потребуют вспомогательных сущностей, сначала испытать их копирование, поворот и демонтаж.
+1. **ImageGen concept.** Establish the silhouette, materials and palette. Treat side views as approximate references.
+2. **Blender blockout.** Start with a 5 × 5 tile footprint. Check belt routing and inserter reach. Model the shell, grab, dish and cargo separately. Simplify railings if they disappear at gameplay scale.
+3. **Sprite rendering.** Use one scene with fixed lighting and camera. Render the building, shadow and lights in separate layers. Start with a static building and a status light. Later, animate the crane picking up a load and returning empty.
+4. **In-game checks.** Test readability by day, by night and in a crowded factory. Match the collision box to the footprint. If separate ports need helper entities, test blueprints, rotation and deconstruction first.
 
-Готовы обложка и концепт. Геометрия, спрайты и способ подключения инвентарей ещё не утверждены.
+The cover and concept sheet are complete. Geometry, sprites and inventory connections remain open design decisions.

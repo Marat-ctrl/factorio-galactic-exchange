@@ -1,58 +1,58 @@
-# Как работает биржа
+# Market design
 
-## Первая партия
+## First shipment
 
-Предлагаем открыть исследование «Орбитальная торговля» после получения космических исследовательских пакетов. Игрок строит терминал на Наувисе, подключает экспорт к выходу разделителя с приоритетом своего производства и подводит импорт к линии медного кабеля. Начальный баланс равен нулю. Первую доставку оплачивает продажа излишков.
+We propose unlocking Orbital Trade after the first space science packs. On Nauvis, build a terminal and use a priority splitter to feed the factory first. Route surplus plates to the export bay and send imported copper to the cable line. Start with zero credits. The first sale funds the first delivery.
 
-На экране терминала нужны текущая цена, объём в буфере, сумма после фрахта, время отправления и причина остановки. Игрок задаёт минимальную цену продажи и максимальную цену покупки. Без активной заявки груз остаётся в терминале. В учебной схеме обе заявки объединены в одну кнопку.
+The terminal should show quotes, buffered cargo, net proceeds, departure time and any reason a shipment is blocked. Players set a minimum sale price and a maximum purchase price. Without an active order, cargo stays in the terminal. The browser demo combines both orders in one button.
 
-## А · Один рынок на команду
+## A · One market per force
 
-Пять игровых минут между рейсами. Все терминалы команды используют общий счёт и квоту. Дополнительные здания позволяют разводить потоки по заводам, но не умножают спрос. На первом этапе доступны только обычные предметы трёх видов. Направления фиксированы, поэтому нельзя перепродать импорт обратно. Наука и уникальные ресурсы планет исключены.
+A shipment leaves every five in-game minutes. All terminals in a force share a balance and quota. Extra terminals help route goods across factories without multiplying demand. The initial market accepts only normal-quality items. Fixed trade directions prevent immediate resale of imports. Science packs and planet-exclusive resources stay off the market.
 
-| Товар | Действие игрока | Старт, ₡/шт. | Пределы | Реакция рынка |
+| Product | Player action | Initial price (₡) | Range | Change per cycle |
 |---|---|---:|---:|---|
-| Железная плита | Продажа | 1,00 | 0,50–1,00 | −0,03 за 100 плит, без продажи +0,05 |
-| Стальная плита | Продажа | 6,50 | 3,25–6,50 | −0,20 за 20 плит, без продажи +0,33 |
-| Медная плита | Покупка | 1,80 | 1,80–3,00 | +0,01 за каждые начатые 25 плит, затем −0,05 каждый рейс |
+| Iron plate | Sell | 1.00 | 0.50–1.00 | −0.03 per 100 plates sold, otherwise +0.05 |
+| Steel plate | Sell | 6.50 | 3.25–6.50 | −0.20 per 20 plates sold, otherwise +0.33 |
+| Copper plate | Buy | 1.80 | 1.80–3.00 | +0.01 per 25 plates purchased, rounding batches up, then −0.05 every cycle |
 
-Все числа — гипотезы для тестирования. Цены храним в сотых долях кредита. Применяем границы после обновления. Один рейс принимает от одной до десяти однородных партий по 100 железных или 20 стальных плит. Такое соотношение следует из [базового рецепта стали](https://wiki.factorio.com/Steel_plate). В модели нет бонусов продуктивности, затрат энергии и ограничений мощности печей.
+These are experimental values. Store prices in hundredths of a credit and clamp them after each update. A shipment carries one to ten lots of a single product. One lot contains 100 iron plates or 20 steel plates, following the [standard steel recipe](https://wiki.factorio.com/Steel_plate). The demo ignores productivity bonuses, energy costs and furnace capacity.
 
-1. Зафиксировать котировки до начала расчёта. Выбрать экспортную заявку по приоритету, при равенстве — по очереди. Исполнить только полные партии.
-2. Удержать 10% выручки за перевозку. Зачислить остаток на общий счёт. В примере 100 стальных плит при 6,50 ₡ дают 585 ₡.
-3. Купить целое количество меди в пределах счёта, лимита заявки и места в приёмнике. При 1,80 ₡ это 325 плит. Дробный остаток денег переносится. В схеме приёмник всегда свободен.
-4. Обновить котировки один раз по фактическим объёмам всей команды. Разбиение поставки между зданиями не меняет результат. При пропуске все цены движутся к стартовым.
+1. Lock prices for the cycle. Select the highest-priority export order, breaking ties by queue position. Fill whole lots only.
+2. Deduct 10% freight and credit the shared account. Selling 100 steel plates at 6.50 ₡ yields 585 ₡.
+3. Buy whole copper plates up to the available balance, order limit and receiving capacity. At 1.80 ₡, the first sale buys 325 plates. Carry leftover credits forward. The demo assumes unlimited receiving space.
+4. Update prices once using actual totals across the force. Splitting shipments between terminals cannot change the result. Skipping a cycle moves all prices toward their starting values.
 
-### Что проверяет демонстрация
+### Worked example
 
-Из 1 500 плит за рейс минимум 500 остаются внутри завода. В схеме каждый рейс получает новую партию, неиспользованное железо уходит на завод. Если нужна медь немедленно, а печи заняты, можно отгрузить железо без переплавки. При свободных печах выгодно смотреть на доход с одинакового объёма сырья.
+The demo supplies 1,500 iron plates each cycle. At least 500 stay on site. Any unused iron goes to the factory. If furnaces are busy, selling iron avoids further processing. With spare capacity, compare returns for the same amount of raw material.
 
-| Рейс | Экспорт | Выручка | Получено меди | Всего |
+| Shipment | Export | Net credits | Copper received | Total copper |
 |---|---|---:|---:|---:|
-| 1 | 100 стали | 585 ₡ | 325 | 325 |
-| 2 | 100 стали | 495 ₡ | 263 | 588 |
-| 3 | 100 стали | 405 ₡ | 209 | 797 |
-| 4 | 500 железа | 450 ₡ | 227 | 1 024 |
+| 1 | 100 steel | 585 | 325 | 325 |
+| 2 | 100 steel | 495 | 263 | 588 |
+| 3 | 100 steel | 405 | 209 | 797 |
+| 4 | 500 iron | 450 | 227 | 1,024 |
 
-Уже на третьем рейсе железо приносит на 45 ₡ больше. Если продолжать продавать сталь и на четвёртом, суммарная поставка не достигнет цели. Это проверка выбора товара, а не оптимальности всей стратегии. Пока лишнее железо не имеет альтернативной стоимости, максимальная отгрузка слишком привлекательна. В игровом тесте нужно измерить простои собственного производства.
+Iron already pays 45 ₡ more on shipment three. Sticking with steel for all four shipments misses the target. This demonstrates the incentive to switch cargo. The demo gives unused iron no opportunity cost, so maximum exports are too attractive. Measure factory downtime during in-game tests.
 
-### Сбои и сохранения
+### Failure cases and saves
 
-- Полный приёмник блокирует покупку. Продажа сохраняет выручку. Списывать деньги только за фактически вставленные предметы.
-- Отключённый терминал пропускает рейс. При демонтаже снять заявки, сохранить счёт команды и проверить возврат содержимого.
-- Сохранить номер исполненного рейса, баланс, цены и порядок заявок. Проверить загрузку за один тик до расчёта и сразу после него, одновременную работу двух игроков и поворот здания.
-- До разработки проверить в API выбранной версии игры события инвентаря, доступ к логической сети и поведение чертежей. Сравнить время обработки 1, 100 и 1 000 терминалов. Не обходить поверхность каждый тик.
+- A full import bay blocks purchases. Export revenue stays in the account. Charge only for items actually inserted.
+- A disabled terminal skips the cycle. Removing one should cancel its orders, preserve the force balance and return its contents.
+- Save the last settled cycle, balance, prices and queue order. Test reloads one tick before and immediately after settlement, two simultaneous players and building rotation.
+- Before implementation, check inventory events, circuit access and blueprint behavior against the target game API. Benchmark 1, 100 and 1,000 terminals. Avoid scanning the surface each tick.
 
-## Б · Контракты и автоматизация
+## B · Contracts and automation
 
-Atlas Mining предлагает 600 ₡ за 100 стальных плит каждые 15 минут, четыре поставки и 300 ₡ за полную серию. Доставка включена. За идеальную серию команда получает 2 700 ₡. Пропущенная партия не оплачивается, бонус сгорает, остальные сроки сохраняются. Заказ даёт предсказуемый доход, но требует зарезервировать производство.
+Atlas Mining offers 600 ₡ for 100 steel plates every 15 minutes. Four deliveries earn a 300 ₡ completion bonus, bringing the maximum payout to 2,700 ₡ including freight. Missing a delivery forfeits that payment and the bonus. Later deadlines remain unchanged.
 
-Порядок распределения — внутренний резерв, ближайший контракт, свободная биржа. Для логической сети предусмотреть выходы цены в сотых, баланса в целых кредитах, секунд до рейса и недостающего объёма. Входы — разрешение, лимит объёма и порог цены. Пример правила — продавать сталь при цене от 5,50 ₡, если склад превышает 2 000 плит и очередная поставка обеспечена.
+Allocate stock to the factory first, then the nearest contract deadline, then the spot market. Proposed circuit outputs include prices in hundredths, whole credits, seconds to departure and outstanding quantities. Inputs control enablement, volume and price limits. For example, sell steel at 5.50 ₡ or higher when stock exceeds 2,000 plates and the next delivery is covered.
 
-## В · Откуда берётся спрос
+## C · Where demand comes from
 
-Atlas Mining расходует оборудование и поставляет руду Axiom Foundry. Завод поставляет металлы Nova Electronics. Нехватка оборудования уменьшает добычу, затем запасы металла. Nova поднимает цену закупки, а игрок выбирает между срочной продажей металла и устранением причины дефицита через поставку оборудования.
+Atlas Mining consumes machinery and supplies ore to Axiom Foundry. The foundry supplies metals to Nova Electronics. A machinery shortage cuts ore output and drains metal inventories. Nova raises its bid. Players can sell metal at a premium or address the shortage by supplying machinery.
 
-На этом этапе простые шаги цены заменяются расчётом от запасов, бюджета и целевого потребления. Начать с трёх виртуальных компаний. Не моделировать отдельные конвейеры. Для выхода из тупика предусмотреть минимальный внешний спрос и ограниченное аварийное снабжение. Проверить сценарий с остановкой одной компании на час и последующим восстановлением.
+Replace fixed price steps with inventory, budget and consumption models. Start with three virtual companies and simulate aggregate flows. Keep a minimum level of outside demand and limited emergency supplies to prevent deadlock. Test an hour-long outage at one company and track recovery.
 
-Возможные расходы кредитов — фрахт, дополнительные слоты заказов, финансирование верфи. Межпланетные маршруты и бартер добавлять после проверки базовой торговли. Внешний сервер для первой версии не нужен.
+Potential credit sinks include freight, extra order slots and shipyard funding. Explore interplanetary routes and barter after basic trade is validated. The first version needs no external market server.

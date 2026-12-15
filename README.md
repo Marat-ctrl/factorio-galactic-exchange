@@ -1,41 +1,50 @@
-![Galactic Exchange — орбитальный грузовой порт](art/banner.png)
+![Galactic Exchange — an orbital freight terminal above Nauvis](art/banner.png)
 
 # Galactic Exchange
 
-Экономический мод для **Factorio: Space Age** на этапе проектирования. Здесь лежат правила биржи и интерактивная модель. Сборки для установки в игру пока нет.
+A dynamic trading market for **Factorio: Space Age**. Sell surplus production, buy scarce materials and decide when to switch exports as demand shifts.
 
-На Наувисе простаивает линия электроники. Медь закончилась, а железо забило склады. Можно продать 500 железных плит прямо сейчас или отправить их на переплавку и дождаться 100 стальных. Что даст больше меди к следующему рейсу?
+**[Play the browser demo](https://marat-ctrl.github.io/factorio-galactic-exchange/)** · [Market rules](ECONOMY.md) · [Terminal concept](ART.md) · [Give feedback](https://github.com/Marat-ctrl/factorio-galactic-exchange/issues/new)
 
-**[Скачать интерактивную схему](https://github.com/Marat-ctrl/factorio-galactic-exchange/raw/refs/heads/main/index.html)** · [Правила и баланс](ECONOMY.md) · [Терминал и графика](ART.md)
+> **Design stage.** The standalone demo is playable today. There is no installable Factorio mod yet. English is the project's working language.
 
-Откройте скачанный HTML в браузере. Продайте сталь три раза подряд и сравните обе цены за одинаковый объём исходного железа. Попробуйте пропустить рейс. Все расчёты локальные.
+## Can you restart the circuit line in four shipments?
+
+Your copper belt is empty. Your iron chests are full. You can sell 500 iron plates now or smelt them into 100 steel plates. Steel pays more on the first run. By the third, your biggest buyer has enough.
+
+1. Leave the export slider at 500 and ship steel twice.
+2. Compare the payouts. Pick a cargo for the next two shipments.
+3. Try to bring home **1,000 copper plates**. Reset and see how little iron you can spare while still hitting the target.
+
+The demo runs locally in your browser. You can also [download the single HTML file](https://github.com/Marat-ctrl/factorio-galactic-exchange/raw/refs/heads/main/index.html) and play offline.
 
 ```mermaid
 flowchart LR
-  O[Железная руда] --> F[Плавка]
-  F --> R[Резерв завода]
-  R --> E[Сборка электроники]
-  F --> X{Излишек}
-  X --> I[Железные плиты]
-  X --> S[Вторая плавка]
-  S --> T[Стальные плиты]
-  I --> B[Биржа]
+  O[Iron ore] --> F[Smelting]
+  F --> R[Factory reserve] --> E[Electronic circuits]
+  F --> X{Surplus}
+  X --> I[Iron plates]
+  X --> S[Smelt again] --> T[Steel plates]
+  I --> B[Exchange]
   T --> B
-  B --> C[Кредиты]
-  C --> M[Импорт меди]
-  M --> W[Кабель]
-  W --> E
-  B -. насыщение рынка .-> X
+  B --> C[Credits] --> M[Copper imports] --> W[Copper cable] --> E
+  B -. Falling demand .-> X
 ```
 
-## Как будет расти мод
+## From one terminal to a galactic economy
 
-| Этап | Что строит игрок | Когда идти дальше |
+| Phase | What you build | What we want to test |
 |---|---|---|
-| А · Динамическая биржа | Терминал на Наувисе, отдельные линии экспорта и импорта, резерв для своей фабрики | В пробной партии игрок хотя бы раз меняет экспорт из-за цены. Сохранение и повторная загрузка не удваивают груз |
-| Б · Контракты | Автоматические поставки корпорациям, сигналы для комбинаторов, резерв под заказ | Регулярный контракт проходит без ручных кликов. Срыв одной поставки не останавливает все остальные |
-| В · Экономика NPC | Сеть поставщиков, собственные маршруты и снабжение орбитальной верфи | Дефицит у одного производителя отражается на заказах другого, а рынок восстанавливается после остановки поставок |
+| A · Dynamic market | A trading terminal on Nauvis with separate input and output belts | Do prices change what you produce? Can a save reload without duplicating cargo? |
+| B · Supply contracts | Automated deliveries, circuit controls and dedicated reserves | Can a factory fulfill recurring orders unattended and recover from a missed delivery? |
+| C · Corporate economy | A supply network linking producers to an orbital shipyard | Can a shortage spread between companies and resolve when supply returns? |
 
-Первый ориентир — запустить остановившуюся линию. Долгосрочная цель — построить орбитальную верфь за счёт регулярных поставок нескольких отраслей. Торговля остаётся добровольной. Прохождение Space Age без неё сохраняется.
+Trade stays optional throughout Space Age. The long-term goal is to fund and supply an orbital shipyard across several industries.
 
-Иллюстрации созданы с помощью ImageGen. Это независимый фанатский проект.
+[![Trading terminal concept with two cargo lanes and an overhead crane](art/terminal.png)](ART.md)
+
+## Help shape the market
+
+[Open an issue](https://github.com/Marat-ctrl/factorio-galactic-exchange/issues/new) with your export volume, cargo choices and final copper count. Which shipment made you change your strategy? If you found a single strategy that always wins, we'd like to hear about it.
+
+Independent fan project. The banner and terminal concept were created with ImageGen.
