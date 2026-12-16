@@ -1,55 +1,51 @@
-![The trading terminal between two production lines in Exchange Lab](screenshots/terminal.png)
+<h1 align="center">Galactic Exchange</h1>
+<p align="center">A trading terminal for <strong>Factorio 2.1</strong> with <strong>Space Age</strong>.</p>
+<p align="center">
+  <strong><a href="https://mods.factorio.com/mod/galactic-exchange">Install from Factorio Mods</a></strong> ·
+  <a href="https://marat-ctrl.github.io/factorio-galactic-exchange/">Try the browser demo</a> ·
+  <a href="ROADMAP.md">Roadmap</a>
+</p>
 
-# Galactic Exchange
+![Trading terminal between two production lines in Exchange Lab](screenshots/terminal.png)
 
-Buy and sell goods from a trading terminal on Nauvis in **Factorio: Space Age 2.1**. Turn surplus steel into copper for a stalled circuit line, save the credits for later or choose a different import for the next shipment.
+Your circuit line is out of copper and the steel buffers are full. Load the surplus into a trading terminal on Nauvis and buy copper with the proceeds, or save the credits for a later shipment.
 
-**[Download 0.3.0 on Factorio Mods](https://mods.factorio.com/mod/galactic-exchange)** · **[Roadmap](ROADMAP.md)** · [Build and play](PLAYTEST.md) · [Market rules](ECONOMY.md) · [Changelog](mod/changelog.txt) · [Report a problem](https://github.com/Marat-ctrl/factorio-galactic-exchange/issues/new)
+## How trade works
 
-## Choose what you can trade
+- **Send a shipment.** Pick an item and quantity to sell. Link an import to the sale or use credits saved from earlier shipments.
+- **Watch the quotes.** Selling iron or steel pushes its export quote down. Buying copper can push its import quote up. Other goods use fixed reference prices in 0.3.0.
+- **Plan around departures.** In a regular game, shipments depart every five in-game minutes. Terminals on the same team share one balance and one pending order. Pause or cancel an order before departure.
 
-The catalog follows your team's research by default. Change **Settings → Mod settings → Map → Trading catalog** at any time.
+![Market window with a steel sale funding a copper purchase](screenshots/market.png)
 
-| Mode | Available goods |
+## Install and try your first trade
+
+1. Install **Galactic Exchange** from the in-game mod browser or the [Factorio Mod Portal](https://mods.factorio.com/mod/galactic-exchange). Enable **Space Age**.
+2. In a regular game, research **Orbital trade**, then build and place a terminal on **Nauvis**. To try trade immediately, use the included **Exchange Lab** scenario. [Scenario and setup instructions](PLAYTEST.md).
+3. In Exchange Lab, leave **Sell** set to **100 steel plates**, keep **Buy with proceeds** enabled, and select **Queue shipment**. At the opening quote, the sale earns **585 credits after freight** and buys **325 copper plates**. In the lab, departures run every 15 game seconds.
+4. Open **History** to check the delivery, then **Inventory** to move the copper into your factory.
+
+![Shipment history showing completed trades and the credit balance](screenshots/history.png)
+
+## Catalog and compatibility
+
+| Setting | What the terminal can trade |
 | --- | --- |
-| **Unlock with research** | Products from enabled recipes, basic raw materials and resources unlocked by relevant research or planetary discoveries. |
-| **All items** | The full catalog as soon as you have a terminal. Exchange Lab always uses this mode. |
+| **Unlock with research** (default) | Products from enabled recipes, basic raw materials, and resources unlocked by relevant research or planetary discoveries. |
+| **All items** | The full catalog once a terminal is available. Exchange Lab uses this setting. |
 
-The full catalog has **283 tradable items** in our Space Age 2.1.25 test installation, including science packs, machinery and filled barrels. Each item supports both buying and selling. Trade uses normal quality. Loose fluids, blueprints and cursor tools stay out of the market.
+Change the mode under **Settings → Mod settings → Map → Trading catalog**. The full catalog had **283 tradable items** in the Space Age 2.1.25 test setup; the exact count depends on the active mods. The terminal trades normal-quality goods. Filled barrels are supported, but loose fluids are not.
 
-![Market showing stock, prices and a steel sale with a linked copper purchase](screenshots/market.png)
+The [browser demo](https://marat-ctrl.github.io/factorio-galactic-exchange/) is a separate three-item challenge: bring home 1,000 copper plates in four shipments. It does not require Factorio and uses different market rules. You can also [download the HTML demo](https://github.com/Marat-ctrl/factorio-galactic-exchange/raw/refs/heads/main/index.html).
 
-## Your first shipment
+## What's next
 
-1. Start **Exchange Lab** with 1,200 steel and 1,500 iron plates in the terminal. Leave **Sell** at 100 steel and **Buy with proceeds** enabled.
-2. Select **Queue shipment**. At the opening quote of 6.50 per plate, you earn 585 credits after freight. The first shipment buys **325 copper plates**.
-3. Open **History** to check the trade. Select **Inventory** to move the copper into your factory.
-4. To import something else, select **Buy**, search for an item such as `green circuit` and choose **Set as import**. Select the goods you want to sell and review the estimate before you queue.
+The proposed **0.4.0** update adds recurring shipments with stock reserves: keep 500 steel plates for your factory, sell up to 100 surplus plates per departure, and use the proceeds for copper. This is planned, not available in 0.3.0. [Full roadmap](ROADMAP.md).
 
-The screenshot above shows the lab after eight shipments and three idle cycles. Steel now sells for 4.24 and copper costs 1.89. The same 100 steel would bring back 202 copper.
+## Documentation and feedback
 
-| Tab | What you can do |
-| --- | --- |
-| [Market](screenshots/catalog.png) | Search by item name, filter by category or stock, compare prices and enter an exact quantity. |
-| [Orders](screenshots/orders.png) | Pause, resume or cancel the shared shipment before departure. |
-| [History](screenshots/history.png) | Review the last 50 settlements, including fees, deliveries and credit balances. |
+[Market rules](ECONOMY.md) · [Build and playtest](PLAYTEST.md) · [Changelog](mod/changelog.txt) · [Art notes](ART.md)
 
-![Eight shipments and the resulting credit balance in Exchange Lab](screenshots/history.png)
+[Report a bug or a balance issue](https://github.com/Marat-ctrl/factorio-galactic-exchange/issues/new). Include your Factorio version, catalog mode, item name and any other active mods. For a price issue, the quoted price and quantity are useful too.
 
-Regular play requires **Orbital trade** research. Shipments depart every **five game minutes** or every **15 seconds** in the lab. Each team shares a balance and one pending order. Prices for new goods are fixed and provisional. Only iron, steel and copper respond to trade volume.
-
-## Try the original browser challenge
-
-[Play online](https://marat-ctrl.github.io/factorio-galactic-exchange/) or [download the HTML file](https://github.com/Marat-ctrl/factorio-galactic-exchange/raw/refs/heads/main/index.html). This separate three-item prototype gives you four shipments to bring home 1,000 copper plates. Start with two steel shipments, then compare the return on selling iron directly.
-
-## Roadmap
-
-The proposed next step for **0.4.0** is recurring shipments with stock reserves. Keep enough steel for your factory and automatically trade the surplus for copper. [See the roadmap for automation, circuit controls and supply contracts](ROADMAP.md).
-
-## Help balance the catalog
-
-[Open an issue](https://github.com/Marat-ctrl/factorio-galactic-exchange/issues/new) if an item unlocks too early, a recipe makes unlimited credits or you find an unexpected price. Include the catalog mode, item name and any other active mods.
-
-All screenshots on this page come from Factorio 2.1.25 running Exchange Lab. A test driver queued trades through the mod's interface handlers. The terminal sprite and credit icon originated in ImageGen. [Art notes](ART.md) · [Earlier concepts](art/exchange/)
-
-Independent fan project.
+Screenshots are from Exchange Lab in Factorio 2.1.25. The terminal sprite and credit icon originated in ImageGen. Galactic Exchange is an independent fan project.
